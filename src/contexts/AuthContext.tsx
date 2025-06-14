@@ -66,28 +66,50 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (userId: string, password: string) => {
     setIsLoading(true);
     try {
-      // Simulación de login con ID
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      const newUser = { id: '1', userId };
+      // Llamada real al backend
+      const response = await import('../lib/api').then(m => m.login(userId, password));
+      // El backend devuelve: { message, session_id, user: { ... } }
+      const newUser = {
+        id: response.session_id,
+        userId: response.user.user_id,
+        profile: {
+          age: response.user.age,
+          gender: response.user.sex,
+          height: response.user.height_cm,
+          weight: response.user.current_weight_kg,
+          targetWeight: response.user.target_weight_kg,
+          activityLevel: response.user.activity_level,
+          goal: response.user.primary_goal,
+          secondaryGoals: [],
+          restrictions: [],
+          allergies: [],
+          intolerances: [],
+          conditions: []
+        }
+      };
       setUser(newUser);
       localStorage.setItem('user', JSON.stringify(newUser));
+      localStorage.setItem('user_id', response.user.user_id);
+      localStorage.setItem('session_id', response.session_id);
     } finally {
       setIsLoading(false);
     }
   };
 
+
   const register = async (userId: string, password: string) => {
     setIsLoading(true);
     try {
-      // Simulación de registro con ID
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      const newUser = { id: '1', userId };
-      setUser(newUser);
-      localStorage.setItem('user', JSON.stringify(newUser));
+      // Llamada real al backend para registro
+      await import('../lib/api').then(m => m.register(userId, password));
+      // Después de registrar, puedes hacer login automáticamente o pedir al usuario que lo haga
+      // Aquí haremos login automático
+      await login(userId, password);
     } finally {
       setIsLoading(false);
     }
   };
+
 
   const logout = () => {
     setUser(null);
@@ -98,17 +120,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (user) {
       setIsLoading(true);
       try {
-        // Simular llamada al endpoint que calcula macronutrientes
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        
-        // Simulación del cálculo de macronutrientes (normalmente vendría del backend)
-        const dailyNutrition = calculateDailyNutrition(profile);
-        
-        const updatedUser = { 
-          ...user, 
-          profile,
-          dailyNutrition
+        // Llamada real al backend para actualizar el perfil
+        const payload = {
+          user_id: user.userId,
+          age: profile.age,
+          sex: profile.gender,
+          height_cm: profile.height,
+          current_weight_kg: profile.weight,
+          activity_level: profile.activityLevel,
+          primary_goal: profile.goal,
+          target_weight_kg: profile.targetWeight,
+          secondary_goals: profile.secondaryGoals,
+          dietary_restrictions: profile.restrictions,
+          allergies: profile.allergies,
+          intolerances: profile.intolerances,
+          medical_conditions: profile.conditions
         };
+        await import('../lib/api').then(m => m.updateProfile(payload));
+        // Puedes actualizar el usuario local si el backend devuelve datos nuevos
+        const updatedUser = { ...user, profile };
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
       } finally {
@@ -116,6 +146,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     }
   };
+
 
   // Función simulada para calcular macronutrientes (esto normalmente se haría en el backend)
   const calculateDailyNutrition = (profile: UserProfile): DailyNutrition => {

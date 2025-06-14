@@ -163,10 +163,10 @@ const Profile = () => {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="sedentary">Sedentario</SelectItem>
-                    <SelectItem value="light">Actividad ligera</SelectItem>
-                    <SelectItem value="moderate">Actividad moderada</SelectItem>
-                    <SelectItem value="active">Activo</SelectItem>
-                    <SelectItem value="very-active">Muy activo</SelectItem>
+<SelectItem value="light">Actividad ligera</SelectItem>
+<SelectItem value="moderate">Actividad moderada</SelectItem>
+<SelectItem value="active">Activo</SelectItem>
+<SelectItem value="very_active">Muy activo</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

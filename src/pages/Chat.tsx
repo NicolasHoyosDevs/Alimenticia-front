@@ -41,33 +41,19 @@ const Chat = () => {
         image: image
       };
 
-      // Respuesta simulada de la IA
-      const aiResponse: Message = {
+      // Respuesta real de la IA desde el backend
+      const aiMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: `¡Perfecto! He analizado tu imagen y puedo ver una comida muy interesante. 
-
-**Análisis Nutricional:**
-• **Calorías estimadas:** 450-500 kcal
-• **Proteínas:** 25g (alta calidad)
-• **Carbohidratos:** 35g (complejos)
-• **Grasas saludables:** 15g
-
-**Recomendaciones personalizadas:**
-✅ Excelente balance de macronutrientes
-✅ Buena porción de vegetales
-⚠️ Considera añadir más fibra con una ensalada
-
-**Sugerencias para optimizar:**
-• Bebe un vaso de agua antes de comer
-• Come despacio para mejor digestión
-• Perfecto para tu objetivo de mantener peso
-
-¿Te gustaría que profundice en algún aspecto específico o tienes alguna pregunta sobre esta comida?`,
+        content: location.state?.aiResponse
+          ? (typeof location.state.aiResponse === 'string'
+              ? location.state.aiResponse
+              : JSON.stringify(location.state.aiResponse, null, 2))
+          : "No se recibió respuesta del análisis.",
         isUser: false,
         timestamp: new Date()
       };
 
-      setMessages([userMessage, aiResponse]);
+      setMessages([userMessage, aiMessage]);
     }
   }, [location.state]);
 

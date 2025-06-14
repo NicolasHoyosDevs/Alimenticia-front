@@ -44,20 +44,35 @@ const Analyze = () => {
     }
 
     setIsAnalyzing(true);
-    
-    // Simular análisis
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    // Redirigir al chat con los datos de análisis
-    navigate('/chat', { 
-      state: { 
-        image: selectedImage, 
-        context: context || 'Mi comida',
-        isNewAnalysis: true 
-      } 
-    });
-    
-    setIsAnalyzing(false);
+    try {
+      // Extrae solo la parte base64 de la imagen
+      const base64 = selectedImage!.split(',')[1];
+      const user_id = localStorage.getItem("user_id")!;
+      const session_id = localStorage.getItem("session_id")!;
+      const result = await import('../lib/api').then(m => m.analizarComida({
+        user_id,
+        session_id,
+        input_image_bytes: base64,
+        meal_context_description: context || 'Mi comida'
+      }));
+      // Redirige al chat con la imagen, contexto y resultado real
+      navigate('/chat', { 
+        state: { 
+          image: selectedImage, 
+          context: context || 'Mi comida',
+          isNewAnalysis: true,
+          aiResponse: result
+        } 
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "No se pudo analizar la imagen",
+        variant: "destructive"
+      });
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   return (
