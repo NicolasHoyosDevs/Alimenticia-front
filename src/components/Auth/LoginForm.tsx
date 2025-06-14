@@ -13,14 +13,14 @@ interface LoginFormProps {
 }
 
 const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode }) => {
-  const [email, setEmail] = useState('');
+  const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
   const { login, isLoading } = useAuth();
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !password) {
+    if (!userId || !password) {
       toast({
         title: "Error",
         description: "Por favor completa todos los campos",
@@ -30,7 +30,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode }) => {
     }
 
     try {
-      await login(email, password);
+      await login(userId, password);
       toast({
         title: "¡Bienvenido!",
         description: "Has iniciado sesión correctamente",
@@ -61,13 +61,13 @@ const LoginForm: React.FC<LoginFormProps> = ({ onToggleMode }) => {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="userId">ID de Usuario</Label>
               <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@ejemplo.com"
+                id="userId"
+                type="text"
+                value={userId}
+                onChange={(e) => setUserId(e.target.value)}
+                placeholder="tu_id_usuario"
                 className="h-12"
               />
             </div>

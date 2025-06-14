@@ -13,7 +13,7 @@ interface RegisterFormProps {
 }
 
 const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
-  const [email, setEmail] = useState('');
+  const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const { register, isLoading } = useAuth();
@@ -22,7 +22,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !password || !confirmPassword) {
+    if (!userId || !password || !confirmPassword) {
       toast({
         title: "Error",
         description: "Por favor completa todos los campos",
@@ -50,7 +50,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
     }
 
     try {
-      await register(email, password);
+      await register(userId, password);
       toast({
         title: "¡Cuenta creada!",
         description: "Te has registrado correctamente",
@@ -81,13 +81,13 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ onToggleMode }) => {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="userId">ID de Usuario</Label>
               <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@ejemplo.com"
+                id="userId"
+                type="text"
+                value={userId}
+                onChange={(e) => setUserId(e.target.value)}
+                placeholder="tu_id_usuario"
                 className="h-12"
               />
             </div>
