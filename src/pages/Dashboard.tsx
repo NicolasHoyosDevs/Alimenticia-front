@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
@@ -24,7 +23,7 @@ const Dashboard = () => {
       <div className="bg-gradient-to-r from-emerald-600 to-steel-600 text-white p-6 rounded-b-3xl">
         <div className="max-w-md mx-auto">
           <h1 className="text-2xl font-bold mb-2">
-            {getGreeting()}, {user?.email?.split('@')[0]}! 👋
+            {getGreeting()}, {user?.userId}! 👋
           </h1>
           <p className="text-emerald-100">
             ¿Qué vas a comer hoy? Analicemos tu comida juntos.
