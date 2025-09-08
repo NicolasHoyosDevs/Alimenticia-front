@@ -1,6 +1,7 @@
 // Archivo central para la conexión con el backend
 
 export const API_URL = "http://localhost:8000"; // Cambia esto si tu backend usa otro puerto o dominio
+// export const API_URL = "http://172.20.10.2:8000"; // Cambia esto si tu backend usa otro puerto o dominio
 
 // Registro de usuario
 export async function register(user_id: string, password: string) {
@@ -48,7 +49,9 @@ export async function analizarComida({ user_id, session_id, input_image_bytes, m
     body: JSON.stringify({ user_id, session_id, input_image_bytes, meal_context_description })
   });
   if (!res.ok) throw new Error(await res.text());
-  return res.json();
+  const data = await res.json();
+  console.log('Respuesta de analizarComida:', data);
+  return data;
 }
 
 // Aquí puedes agregar más funciones para otros endpoints

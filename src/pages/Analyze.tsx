@@ -1,4 +1,3 @@
-
 import React, { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
@@ -55,13 +54,22 @@ const Analyze = () => {
         input_image_bytes: base64,
         meal_context_description: context || 'Mi comida'
       }));
-      // Redirige al chat con la imagen, contexto y resultado real
+      console.log('Respuesta cruda del backend:', result);
+      // Si la respuesta es un array, la unimos en un string
+      let aiResponse = result;
+      if (Array.isArray(result)) {
+        aiResponse = result.join('\n');
+      } else if (result && typeof result === 'object' && result.formatted_final_response) {
+        aiResponse = Array.isArray(result.formatted_final_response)
+          ? result.formatted_final_response.join('\n')
+          : result.formatted_final_response;
+      }
       navigate('/chat', { 
         state: { 
           image: selectedImage, 
           context: context || 'Mi comida',
           isNewAnalysis: true,
-          aiResponse: result
+          aiResponse
         } 
       });
     } catch (error) {

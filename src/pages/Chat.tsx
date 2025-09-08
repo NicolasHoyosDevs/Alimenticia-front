@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
@@ -6,6 +5,7 @@ import { Input } from '../components/ui/input';
 import { Card, CardContent } from '../components/ui/card';
 import { ArrowLeft, Send, Bot, User, Loader2 } from 'lucide-react';
 import BottomNav from '../components/BottomNav';
+import ReactMarkdown from 'react-markdown';
 
 interface Message {
   id: string;
@@ -136,7 +136,7 @@ Para obtener información más específica y recomendaciones personalizadas comp
       </div>
 
       {/* Messages */}
-      <div className="flex-1 max-w-md mx-auto w-full p-4 space-y-4 pb-24">
+      <div className="flex-1 max-w-2xl mx-auto w-full p-4 space-y-4 pb-24">
         {messages.length === 0 && (
           <div className="text-center py-8">
             <Bot className="w-16 h-16 text-neutral-300 mx-auto mb-4" />
@@ -154,7 +154,7 @@ Para obtener información más específica y recomendaciones personalizadas comp
             key={message.id}
             className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
           >
-            <div className={`max-w-[80%] ${message.isUser ? 'order-2' : 'order-1'}`}>
+            <div className={`max-w-[95%] ${message.isUser ? 'order-2' : 'order-1'}`}>
               <Card className={`shadow-soft border-0 ${
                 message.isUser 
                   ? 'bg-emerald-600 text-white' 
@@ -168,7 +168,17 @@ Para obtener información más específica y recomendaciones personalizadas comp
                       className="w-32 h-32 object-cover rounded-lg mb-2"
                     />
                   )}
-                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                  {message.isUser ? (
+                    <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                  ) : (
+                    <div className="prose prose-sm max-w-none">
+                      <ReactMarkdown>{
+                        Array.isArray(message.content)
+                          ? message.content.join('\n')
+                          : message.content
+                      }</ReactMarkdown>
+                    </div>
+                  )}
                   <p className={`text-xs mt-2 ${
                     message.isUser ? 'text-emerald-100' : 'text-neutral-400'
                   }`}>
